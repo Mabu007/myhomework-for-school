@@ -1,0 +1,39 @@
+# MyHomeWork: Technical Architecture & Features
+
+## Core Technology Stack
+- **Frontend Framework:** React 19 with TypeScript
+- **Styling:** Tailwind CSS for responsive, utility-first design
+- **State Management:** React Context API for lightweight global state (User sessions, Assessments, Submissions)
+- **Routing:** React Router v7
+- **Visualization:** Recharts for analytics dashboards
+- **Icons:** Lucide-React
+
+## AI Implementation (Google Gemini API)
+The platform leverages the `@google/genai` SDK to integrate Google's Gemini models (Flash and Pro series) for three distinct functions:
+
+1. **Generative Content Creation (Teacher Tool)**
+   - **Function:** `generateQuestionsAI`
+   - **Mechanism:** Uses structured JSON prompts to generate valid assessment objects (quizzes, assignments).
+   - **Model:** `gemini-3-flash-preview` for low latency.
+   - **Output:** Returns strictly formatted JSON arrays containing question text, options, and grading rubrics.
+
+2. **Semantic Grading Engine (Auto-Marking)**
+   - **Function:** `gradeAnswerAI`
+   - **Mechanism:** Compares student text input against a teacher-defined or AI-generated rubric.
+   - **Logic:** It evaluates the semantic meaning of the answer rather than simple keyword matching. It assigns a numerical score and generates natural language feedback explaining the grade.
+   - **Model:** `gemini-3-flash-preview` for speed and reasoning capabilities.
+
+3. **Context-Aware AI Tutor (RAG-lite)**
+   - **Component:** `GlobalTutor.tsx`
+   - **Mechanism:** The chat interface injects the current page context (e.g., the specific questions of the active assessment) into the system instruction.
+   - **Guardrails:** System instructions explicitly forbid providing direct answers, instructing the model to function as a Socratic tutor (providing hints and explanations).
+
+## Data Structure
+- **Assessments:** JSON objects containing metadata (title, due date) and an array of Question objects.
+- **Submissions:** Links students to assessments, storing answers, timestamps, and AI-graded feedback.
+- **Users:** Role-based entities (Teacher, Student, Parent) determining UI access and dashboard views.
+
+## UX/UI Design Principles
+- **Role-Based Rendering:** distinct dashboards for Teachers (Creation/Analytics), Students (Execution/Learning), and Parents (Monitoring).
+- **Optimistic UI:** Immediate feedback during AI operations (loading skeletons, spinners).
+- **Responsive Layout:** Mobile-friendly design for student access on tablets/phones.
